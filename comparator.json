@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one"
+  ],
+  "enable_nanoda": false
+}

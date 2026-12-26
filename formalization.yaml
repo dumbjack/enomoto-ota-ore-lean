@@ -1,0 +1,26 @@
+schema_version: "0.4"
+title: "Ore's Theorem (Enomoto–Ota Conjecture, k = 1 Case)"
+description: >
+  Lean 4 formalization by Gemini Neon of Ore's 1960 theorem
+  (EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one from
+  google-deepmind/formal-conjectures): every finite simple graph on n >= 1 vertices with
+  Ore degree-sum σ₂(G) >= n admits a Hamiltonian path starting at any prescribed vertex
+  (proved via Ore's Hamiltonian cycle theorem for n >= 3 by induction on missing edges
+  and crossover tail-reversal).
+authors:
+  - name: "Hong Haomiao (洪浩淼)"
+    github: "dumbjack"
+    email: "281856524+dumbjack@users.noreply.github.com"
+  - name: "Gemini Neon"
+    role: "AI formalization"
+source:
+  repository: "https://github.com/google-deepmind/formal-conjectures"
+  file: "FormalConjectures/Paper/EnomotoOtaConjecture.lean"
+  theorems:
+    - "EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one"
+references:
+  - "O. Ore, Note on Hamilton circuits, Amer. Math. Monthly 67 (1960), 55."
+  - "H. Enomoto and K. Ota, Partitions of a graph into paths with prescribed endvertices and lengths, J. Graph Theory 34(2) (2000), 163–169."
+lean_version: "leanprover/lean4:v4.36.0"
+mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+license: "Apache-2.0"
