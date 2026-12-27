@@ -1,26 +1,82 @@
-schema_version: "0.4"
-title: "Ore's Theorem (Enomoto–Ota Conjecture, k = 1 Case)"
-description: >
-  Lean 4 formalization by Gemini Neon of Ore's 1960 theorem
-  (EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one from
-  google-deepmind/formal-conjectures): every finite simple graph on n >= 1 vertices with
-  Ore degree-sum σ₂(G) >= n admits a Hamiltonian path starting at any prescribed vertex
-  (proved via Ore's Hamiltonian cycle theorem for n >= 3 by induction on missing edges
-  and crossover tail-reversal).
-authors:
-  - name: "Hong Haomiao (洪浩淼)"
-    github: "dumbjack"
-    email: "281856524+dumbjack@users.noreply.github.com"
-  - name: "Gemini Neon"
-    role: "AI formalization"
-source:
-  repository: "https://github.com/google-deepmind/formal-conjectures"
-  file: "FormalConjectures/Paper/EnomotoOtaConjecture.lean"
-  theorems:
-    - "EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one"
-references:
-  - "O. Ore, Note on Hamilton circuits, Amer. Math. Monthly 67 (1960), 55."
-  - "H. Enomoto and K. Ota, Partitions of a graph into paths with prescribed endvertices and lengths, J. Graph Theory 34(2) (2000), 163–169."
-lean_version: "leanprover/lean4:v4.36.0"
-mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-license: "Apache-2.0"
+version: v0.4
+project:
+  name: Ore's Theorem (Enomoto–Ota Conjecture, k = 1 Case)
+  description: 'Lean 4 formalization by Gemini Neon of Ore''s 1960 theorem (EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one
+    from google-deepmind/formal-conjectures): every finite simple graph on n >= 1
+    vertices with Ore degree-sum σ₂(G) >= n admits a Hamiltonian path starting at
+    any prescribed vertex (proved via Ore''s Hamiltonian cycle theorem for n >= 3
+    by induction on missing edges and crossover tail-reversal).'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C45
+sources:
+- title: Note on Hamilton circuits
+  authors:
+  - Øystein Ore
+  location: Amer. Math. Monthly 67 (1960), 55
+  type: paper
+  relationship: formalizes
+  note: O. Ore, Note on Hamilton circuits, Amer. Math. Monthly 67 (1960), 55.
+- title: Partitions of a graph into paths with prescribed endvertices and lengths
+  authors:
+  - Hikoe Enomoto
+  - Katsuhiro Ota
+  location: J. Graph Theory 34(2) (2000), 163–169
+  type: paper
+  relationship: background
+  note: H. Enomoto and K. Ota, Partitions of a graph into paths with prescribed endvertices
+    and lengths, J. Graph Theory 34(2) (2000), 163–169.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Paper/EnomotoOtaConjecture.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/EnomotoOtaConjecture.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Paper/EnomotoOtaConjecture.lean
+  relationship: adapts
+  note: Adapted the statement(s) of EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one
+    for the standalone challenge.
+status:
+  scope: 'Lean 4 formalization by Gemini Neon of Ore''s 1960 theorem (EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one
+    from google-deepmind/formal-conjectures): every finite simple graph on n >= 1
+    vertices with Ore degree-sum σ₂(G) >= n admits a Hamiltonian path starting at
+    any prescribed vertex (proved via Ore''s Hamiltonian cycle theorem for n >= 3
+    by induction on missing edges and crossover tail-reversal).'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: EnomotoOtaConjecture
+  statements:
+  - name: enomoto_ota_conjecture.variants.k_eq_one
+    status: exact
+    note: Target declaration checked against FormalConjectures/Paper/EnomotoOtaConjecture.lean.
