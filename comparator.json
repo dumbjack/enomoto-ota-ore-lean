@@ -4,5 +4,10 @@
   "theorem_names": [
     "EnomotoOtaConjecture.enomoto_ota_conjecture.variants.k_eq_one"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
